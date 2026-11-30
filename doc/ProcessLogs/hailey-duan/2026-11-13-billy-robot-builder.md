@@ -62,7 +62,7 @@ One line per change: file, what changed, why.
   to 3, the number Billy always shot. `BillyRobot.java` takes it as a 5th constructor
   argument and passes it to `new BillyMA(hardwareMap, rapidFireShots)`. `BillyMA.java`
   stores it in a `final` field and uses it in `initializeTelemetry` in place of the
-  hard-coded `3`. Hailey first passed `telemetry` to `RapidFire` too, which was how
+  hard-coded `3`. Hailey first passed `telemetry` to `BillyRapidFire` too, which was how
   last year's version worked; it was taken out because strategies report through
   `reportStatus` (AGENTS.md rule 3).
 
@@ -109,7 +109,7 @@ Written by me, not by Claude.
 
 ## Still unknown
 - `.rapidFireShots(0)` (or a negative number) isn't checked. Hailey expected 0 to shoot no
-  balls, but `RapidFire` fires once before it checks `--ballCount > 0`, so 0 still
+  balls, but `BillyRapidFire` fires once before it checks `--ballCount > 0`, so 0 still
   shoots one ball. Whether `build()` should throw for values below 1 is still undecided.
 - The target tag IDs are still `-1` (an existing TODO in BillyTeleOpRED/BLUE). This task
   doesn't fix that TODO.

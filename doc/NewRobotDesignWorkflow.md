@@ -7,7 +7,7 @@ This guide uses the Billy implementation as the reference example:
 - [BillyTeleOpBLUE](../TeamCode/src/main/java/org/firstinspires/ftc/teamcode/OpModes/BillyTeleOpBLUE.java)
 - [BillyTeleOpRED](../TeamCode/src/main/java/org/firstinspires/ftc/teamcode/OpModes/BillyTeleOpRED.java)
 - [ExampleStateMachineAuton](../TeamCode/src/main/java/org/firstinspires/ftc/teamcode/OpModes/ExampleStateMachineAuton.java)
-- [BillyRapidFire](../TeamCode/src/main/java/org/firstinspires/ftc/teamcode/AutonStrategies/BillyRapidFire.java)
+- [RapidFire](../TeamCode/src/main/java/org/firstinspires/ftc/teamcode/AutonStrategies/RapidFire.java)
 - [LimelightAutoTarget](../TeamCode/src/main/java/org/firstinspires/ftc/teamcode/AutonStrategies/LimelightAutoTarget.java)
 
 Telemetry has its own two rules that every template below follows -- see

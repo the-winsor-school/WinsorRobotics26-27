@@ -37,7 +37,7 @@ Reference classes:
 - [MechAssembly](../TeamCode/src/main/java/org/firstinspires/ftc/teamcode/RobotModel/Mechs/Assemblies/MechAssembly.java)
 - [Robot](../TeamCode/src/main/java/org/firstinspires/ftc/teamcode/RobotModel/Robots/Robot.java)
 - [BillyMA](../TeamCode/src/main/java/org/firstinspires/ftc/teamcode/RobotModel/Mechs/Assemblies/BillyMA.java)
-- [BillyRapidFire](../TeamCode/src/main/java/org/firstinspires/ftc/teamcode/AutonStrategies/BillyRapidFire.java)
+- [RapidFire](../TeamCode/src/main/java/org/firstinspires/ftc/teamcode/AutonStrategies/RapidFire.java)
 - [LimelightAutoTarget](../TeamCode/src/main/java/org/firstinspires/ftc/teamcode/AutonStrategies/LimelightAutoTarget.java)
 - [StateMachine](../TeamCode/src/main/java/org/firstinspires/ftc/teamcode/AutonStrategies/StateMachine.java)
 - [MacroManager](../TeamCode/src/main/java/org/firstinspires/ftc/teamcode/RobotModel/Mechs/Assemblies/MacroManager.java) (built in Phase 2)
