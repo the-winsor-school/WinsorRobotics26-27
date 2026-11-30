@@ -172,7 +172,7 @@ public class BillyMA extends MechAssembly {
                 flywheel.getAutonomousBehaviors(),
                 turret.getAutonomousBehaviors(),
                 telemetry);
-        BRF = new RapidFire(auton, rapidFireShots);
+        BRF = new RapidFire(auton, auton.autonFlywheel, auton.autonBallPusher, 0.6, rapidFireShots);
     }
 
     @Override

@@ -37,6 +37,18 @@ My requests to Claude, copied word for word, in order. Include follow-ups and co
 
 > checkcheck again
 
+> check again, where change line 99 in android studio or vscode
+
+> check again
+
+> erm help with fields part
+
+> check and help again
+
+> check
+
+> check
+
 ## Plan
 Numbered steps, written down before any code changed.
 
@@ -75,6 +87,18 @@ One line per change: file, what changed, why.
   `AbstractRobotObjectModel.md`, `ControlStrategyExpansionPlan.md`, `Migration-2026-27.md`,
   `NewRobotDesignWorkflow.md` and `TelemetryContract.md` was kept (small name fixes, which
   AGENTS.md allows). Android Studio also removed an unused `Servo` import from BillyMA.
+- Step 1a, continued: `name()` returns `"RapidFire"`, which is the name shown on the Driver
+  Station.
+- Step 1b-i (2026-11-30): `RapidFire` no longer holds Billy's `AutonomousBillyMA`. Its
+  constructor takes what it uses: `reporter` (for `reportStatus`), `flywheel`
+  (`DoubleShooter`), `pusher` (`PusherServo`), `flywheelPower` and the ball count. `cancel()`
+  and `reset()` use those fields, and the hard-coded 0.6 became `flywheelPower`. `BillyMA`
+  passes Billy's parts and 0.6, so Billy behaves the same. `claims()` still names Billy's
+  parts (that's step 1b-ii).
+- While switching branches in GitHub Desktop, the RapidFire edits went into a stash and the
+  BillyMA edit (made while on master) came back as a conflict. Claude recovered the RapidFire
+  edits from the stash (0dfc92f), resolved BillyMA to this branch's version and re-applied
+  Hailey's one changed line. No work was lost.
 
 ## Decisions
 - Eleanor (who wrote TimmyRobot/TimmyMA) said rapid fire is not for this weekend's Bots n
@@ -95,6 +119,7 @@ For each change: run on hardware / compiled only / not tested, and what I saw.
 
 - After the merge: does NOT compile until step 0 is done (TestingHoodAngle uses the old
   BillyRobot constructor).
+- Step 1b-i: compiles except for the TestingHoodAngle errors (2026-11-30). Not run on Billy.
 
 ## In my own words
 Written by me, not by Claude.

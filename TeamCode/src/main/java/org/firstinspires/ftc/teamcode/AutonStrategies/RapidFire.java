@@ -61,33 +61,33 @@ public class RapidFire extends StateMachine
     public void cancel()
     {
         abort();
-        mechAssembly.autonFlywheel.StopShoot();
-        mechAssembly.autonBallPusher.retractPusher();
+        flywheel.StopShoot();
+        pusher.retractPusher();
     }
 
     public void reset(int ballCount)
     {
         SequenceBuilder seq = new SequenceBuilder(this)
                 .doAndWait(() -> {
-                    mechAssembly.reportStatus("startShooter");
-                    mechAssembly.autonFlywheel.setPower(0.6);
+                    reporter.reportStatus("startShooter");
+                    flywheel.setPower(flywheelPower);
                 }, 2200);
 
         for (int i = 0; i < ballCount; i++)
         {
             seq.doAndWait(() -> {
-                mechAssembly.reportStatus("fire");
-                mechAssembly.autonBallPusher.pushBalls();
+                reporter.reportStatus("fire");
+                pusher.pushBalls();
             }, 1000)
                .doAndWait(() -> {
-                mechAssembly.reportStatus("retract");
-                mechAssembly.autonBallPusher.retractPusher();
+                reporter.reportStatus("retract");
+                pusher.retractPusher();
             }, 1000);
         }
 
         seq.doAndWait(() -> {
-            mechAssembly.reportStatus("stopShooter");
-            mechAssembly.autonFlywheel.StopShoot();
+            reporter.reportStatus("stopShooter");
+            flywheel.StopShoot();
         }, 0);
 
         currentState = seq.build();
