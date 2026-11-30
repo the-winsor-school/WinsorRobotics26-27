@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.AutonStrategies.LimelightAutoTarget;
 import org.firstinspires.ftc.teamcode.Extensions.IState;
 import org.firstinspires.ftc.teamcode.Extensions.ThreadExtensions;
 import org.firstinspires.ftc.teamcode.RobotModel.DriveTrain.Mecanum.MecanumDrive;
-import org.firstinspires.ftc.teamcode.RobotModel.DriveTrain.Mecanum.OldMecanumDrive;
+import org.firstinspires.ftc.teamcode.RobotModel.DriveTrain.Mecanum.MecanumDriveBuilder;
 import org.firstinspires.ftc.teamcode.RobotModel.Mechs.Assemblies.BillyMA;
 
 import org.firstinspires.ftc.teamcode.RobotModel.Mechs.Assemblies.TimmyMA;
@@ -29,10 +29,10 @@ import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 public class TimmyRobot extends Robot {
     public class AutonomousTimmyRobot extends AutonomousRobot
     {
-        public final OldMecanumDrive.AutonomousOldMecanumDrive driveTrain;
+        public final MecanumDrive.AutonomousMecanumDrive driveTrain;
         public final TimmyMA.AutonomousTimmyMA mechAssembly;
 
-        public AutonomousTimmyRobot(OldMecanumDrive.AutonomousOldMecanumDrive driveTrain,
+        public AutonomousTimmyRobot(MecanumDrive.AutonomousMecanumDrive driveTrain,
                                       TimmyMA.AutonomousTimmyMA mechAssembly, Telemetry telemetry)
         {
             super(driveTrain, mechAssembly, telemetry);
@@ -90,20 +90,7 @@ public class TimmyRobot extends Robot {
     public TimmyRobot(HardwareMap hardwareMap, Telemetry telemetry, int tagID) {
         super(telemetry);
 
-        driveTrain = new OldMecanumDrive(hardwareMap, new OldMecanumDrive.OrientationConfiguration(
-                DcMotorSimple.Direction.FORWARD,
-                DcMotorSimple.Direction.FORWARD,
-                DcMotorSimple.Direction.REVERSE,
-                DcMotorSimple.Direction.FORWARD)
-        );
-
-        mechAssembly = new TimmyMA(hardwareMap);
-
-        limelight = hardwareMap.get(Limelight3A.class, "limelight");
-        limelight.setPollRateHz(100);
-        limelight.start();
-        limelight.pipelineSwitch(0);
-
+        // The drive train needs the IMU handed to it, so set the IMU up first.
         imu = hardwareMap.get(IMU.class, "imu");
 
         IMU.Parameters parameters = new IMU.Parameters(
@@ -115,6 +102,21 @@ public class TimmyRobot extends Robot {
 
         imu.initialize(parameters);
         imu.resetYaw();
+
+        driveTrain = new MecanumDriveBuilder(hardwareMap)
+                .leftFront(DcMotorSimple.Direction.FORWARD)
+                .leftBack(DcMotorSimple.Direction.FORWARD)
+                .rightFront(DcMotorSimple.Direction.FORWARD)
+                .rightBack(DcMotorSimple.Direction.REVERSE)
+                .imu(imu)
+                .build();
+
+        mechAssembly = new TimmyMA(hardwareMap);
+
+        limelight = hardwareMap.get(Limelight3A.class, "limelight");
+        limelight.setPollRateHz(100);
+        limelight.start();
+        limelight.pipelineSwitch(0);
 
         aprilTag = AprilTagProcessor.easyCreateWithDefaults();
 
