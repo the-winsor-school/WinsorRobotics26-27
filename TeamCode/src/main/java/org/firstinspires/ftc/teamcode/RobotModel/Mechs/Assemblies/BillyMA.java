@@ -44,7 +44,7 @@ public class BillyMA extends MechAssembly {
     private final PusherServo ballPusher;
     private final DoubleShooter flywheel;
     private final Turret turret;
-    private RapidFire BRF = null;
+    private RapidFire<Part> BRF = null;
     private final int rapidFireShots;
     private final MacroManager<Part> macros = new MacroManager<>();
     protected BillyAssemblyStrategy strategy;
@@ -172,8 +172,8 @@ public class BillyMA extends MechAssembly {
                 flywheel.getAutonomousBehaviors(),
                 turret.getAutonomousBehaviors(),
                 telemetry);
-        BRF = new RapidFire(auton, auton.autonFlywheel, auton.autonBallPusher, 0.6, rapidFireShots);
-    }
+        BRF = new RapidFire<>(auton, auton.autonFlywheel, auton.autonBallPusher,
+            EnumSet.of(Part.PUSHER, Part.FLYWHEEL), 0.6, rapidFireShots);
 
     @Override
     public AutonomousBillyMA getAutonomousBehaviors() {

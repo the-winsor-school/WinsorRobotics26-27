@@ -1,12 +1,11 @@
 package org.firstinspires.ftc.teamcode.AutonStrategies;
 
-
-import org.firstinspires.ftc.teamcode.RobotModel.Mechs.Assemblies.BillyMA;
 import org.firstinspires.ftc.teamcode.RobotModel.Mechs.Assemblies.MechAssembly;
+import org.firstinspires.ftc.teamcode.RobotModel.Mechs.Components.DoubleShooter;
+import org.firstinspires.ftc.teamcode.RobotModel.Mechs.Components.PusherServo;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
 
-import java.util.EnumSet;
 import java.util.Set;
 
 
@@ -20,11 +19,15 @@ import java.util.Set;
  * single-flush rule in {@code Robot.updateTelemetry()} is respected.
  * The steps are built with SequenceBuilder in reset().
  */
-public class RapidFire extends StateMachine
-        implements MechAssembly.IMacroAssemblyStrategy<BillyMA.Part>
+public class RapidFire<P> extends StateMachine
+        implements MechAssembly.IMacroAssemblyStrategy<P>
 {
-    private final BillyMA.AutonomousBillyMA mechAssembly;
+    private final MechAssembly.AutonomousMechBehaviors reporter;
+    private final DoubleShooter.AutonomousShooterBehavior flywheel;
+    private final PusherServo.AutonomousBallPusherBehaviors pusher;
+    private final double flywheelPower;
     private final int shotsPerRun;
+    private final Set<P> claimedParts;
 
     /**
      * @param ma         the live autonomous behavior object — not constructed here,
@@ -33,16 +36,25 @@ public class RapidFire extends StateMachine
      *                   references, bypassing the object model").
      * @param ballCount  initial number of balls to fire
      */
-    public RapidFire(BillyMA.AutonomousBillyMA ma, int ballCount)
+    public RapidFire(MechAssembly.AutonomousMechBehaviors reporter,
+                    DoubleShooter.AutonomousShooterBehavior flywheel,
+                    PusherServo.AutonomousBallPusherBehaviors pusher,
+                    Set<P> claimedParts,
+                    double flywheelPower,
+                    int ballCount)
     {
-        mechAssembly = ma;
+        this.reporter = reporter;
+        this.flywheel = flywheel;
+        this.pusher = pusher;
+        this.claimedParts = claimedParts;
+        this.flywheelPower = flywheelPower;
         shotsPerRun = ballCount;
     }
 
     @Override
-    public Set<BillyMA.Part> claims()
+    public Set<P> claims()
     {
-        return EnumSet.of(BillyMA.Part.PUSHER, BillyMA.Part.FLYWHEEL);
+        return claimedParts;
     }
 
     @Override
@@ -96,6 +108,6 @@ public class RapidFire extends StateMachine
     @Override
     public String name()
     {
-        return "BillyRapidFire";
+        return "RapidFire";
     }
 }

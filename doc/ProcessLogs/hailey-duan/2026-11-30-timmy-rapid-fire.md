@@ -49,6 +49,14 @@ My requests to Claude, copied word for word, in order. Include follow-ups and co
 
 > check
 
+> check
+
+> help with 3.
+
+> check
+
+> you rebuilt it
+
 ## Plan
 Numbered steps, written down before any code changed.
 
@@ -99,6 +107,16 @@ One line per change: file, what changed, why.
   BillyMA edit (made while on master) came back as a conflict. Claude recovered the RapidFire
   edits from the stash (0dfc92f), resolved BillyMA to this branch's version and re-applied
   Hailey's one changed line. No work was lost.
+- Commit 80cf242 accidentally saved the OLD RapidFire body (an editor still had the old
+  text open and saved it over the fixed file), while BillyMA already called the new
+  constructor, so that commit doesn't compile. At Hailey's request ("you rebuilt it"),
+  Claude rebuilt RapidFire from her 1b-i version (stash 0dfc92f) plus the 1b-ii lines she had
+  just typed (`<P>`, the `claimedParts` field and parameter). Lesson: edit a file in only one
+  editor at a time.
+- Step 1b-ii (2026-11-30): `RapidFire<P>` is generic over the robot's part list. The
+  constructor takes `Set<P> claimedParts`, and `claims()` returns it, so RapidFire no longer
+  mentions Billy anywhere. `BillyMA` holds a `RapidFire<Part>` and passes
+  `EnumSet.of(Part.PUSHER, Part.FLYWHEEL)`, the same parts as before.
 
 ## Decisions
 - Eleanor (who wrote TimmyRobot/TimmyMA) said rapid fire is not for this weekend's Bots n
@@ -120,6 +138,8 @@ For each change: run on hardware / compiled only / not tested, and what I saw.
 - After the merge: does NOT compile until step 0 is done (TestingHoodAngle uses the old
   BillyRobot constructor).
 - Step 1b-i: compiles except for the TestingHoodAngle errors (2026-11-30). Not run on Billy.
+- Step 1b-ii: compiles except for the TestingHoodAngle errors (2026-11-30). Not run on Billy.
+  To test on Billy: gamepad2 a still shoots 3, and b still cancels.
 
 ## In my own words
 Written by me, not by Claude.
