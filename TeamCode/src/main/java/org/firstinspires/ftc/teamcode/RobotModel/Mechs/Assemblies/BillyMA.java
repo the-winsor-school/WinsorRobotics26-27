@@ -2,10 +2,9 @@ package org.firstinspires.ftc.teamcode.RobotModel.Mechs.Assemblies;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.AutonStrategies.BillyRapidFire;
+import org.firstinspires.ftc.teamcode.AutonStrategies.RapidFire;
 import org.firstinspires.ftc.teamcode.RobotModel.Mechs.Components.DoubleShooter;
 import org.firstinspires.ftc.teamcode.RobotModel.Mechs.Components.SpinnyIntake;
 import org.firstinspires.ftc.teamcode.RobotModel.Mechs.Components.PusherServo;
@@ -45,7 +44,7 @@ public class BillyMA extends MechAssembly {
     private final PusherServo ballPusher;
     private final DoubleShooter flywheel;
     private final Turret turret;
-    private BillyRapidFire BRF = null;
+    private RapidFire BRF = null;
     private final int rapidFireShots;
     private final MacroManager<Part> macros = new MacroManager<>();
     protected BillyAssemblyStrategy strategy;
@@ -173,7 +172,7 @@ public class BillyMA extends MechAssembly {
                 flywheel.getAutonomousBehaviors(),
                 turret.getAutonomousBehaviors(),
                 telemetry);
-        BRF = new BillyRapidFire(auton, rapidFireShots);
+        BRF = new RapidFire(auton, rapidFireShots);
     }
 
     @Override

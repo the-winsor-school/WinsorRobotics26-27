@@ -46,7 +46,7 @@ At every layer, the autonomous object isn't built at construction time -- it's b
 
 ### Reading the full dot-chain
 
-Autonomous code reaches a specific mechanism through a typed path built entirely from this upward-gathering pattern.  From lesson 5's `BillyRapidFire`:
+Autonomous code reaches a specific mechanism through a typed path built entirely from this upward-gathering pattern.  From lesson 5's `RapidFire`:
 
 ```java
 mechAssembly.autonFlywheel.setPower(0.6);

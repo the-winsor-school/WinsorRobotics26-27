@@ -120,7 +120,7 @@ the defense is that `initializeTelemetry` is short enough to read and count.
 | `Autonomous*Behaviors` | writes via `reportStatus` / `reportData` | its constructor |
 | State machines | write through the behaviors object they were handed | they hold none of their own |
 
-That last row is worth dwelling on.  `BillyRapidFire` and `LimelightAutoTarget` report
+That last row is worth dwelling on.  `RapidFire` and `LimelightAutoTarget` report
 *through* the autonomous behaviors object they were given:
 
 ```java

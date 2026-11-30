@@ -36,7 +36,7 @@ A robot with no sensors can only do what it was told, in the order it was told, 
 the field cooperates.  A robot with sensors can *check*.  Everything interesting in
 autonomous comes from that difference.
 
-Ask:  "`BillyRapidFire` spins the flywheel up, then waits 2200 milliseconds, then fires.
+Ask:  "`RapidFire` spins the flywheel up, then waits 2200 milliseconds, then fires.
 What is it assuming?  What would have to be true for that to be the right number?"  Let
 them get to it:  it assumes the flywheel always takes the same time to reach speed, on a
 fresh battery and a tired one alike.  It has no way to check, so it guesses and hopes.
@@ -138,7 +138,7 @@ intake has no idea what the pusher is doing;  it cannot live in the pusher for t
 reason.  The question is *about the handoff between them*, so it belongs to the thing
 that owns both.
 
-That is also the fix for the 2200ms guess from earlier.  `BillyRapidFire` could wait on a
+That is also the fix for the 2200ms guess from earlier.  `RapidFire` could wait on a
 real signal.
 
 **Robot level -- one example done right, one that was done wrong and then fixed.**  Both

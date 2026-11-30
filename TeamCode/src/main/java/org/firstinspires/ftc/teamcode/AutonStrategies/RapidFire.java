@@ -20,7 +20,7 @@ import java.util.Set;
  * single-flush rule in {@code Robot.updateTelemetry()} is respected.
  * The steps are built with SequenceBuilder in reset().
  */
-public class BillyRapidFire extends StateMachine
+public class RapidFire extends StateMachine
         implements MechAssembly.IMacroAssemblyStrategy<BillyMA.Part>
 {
     private final BillyMA.AutonomousBillyMA mechAssembly;
@@ -33,7 +33,7 @@ public class BillyRapidFire extends StateMachine
      *                   references, bypassing the object model").
      * @param ballCount  initial number of balls to fire
      */
-    public BillyRapidFire(BillyMA.AutonomousBillyMA ma, int ballCount)
+    public RapidFire(BillyMA.AutonomousBillyMA ma, int ballCount)
     {
         mechAssembly = ma;
         shotsPerRun = ballCount;

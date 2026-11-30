@@ -7,7 +7,7 @@ Branch: hailey/sequence-builder (made from hailey/billy-robot-builder, because i
 Assistant: Claude Code (Opus 5.5)
 
 ## Goal
-Build a timed macro like `BillyRapidFire` as a list of steps that reads top to bottom,
+Build a timed macro like `RapidFire` as a list of steps that reads top to bottom,
 instead of hand-chaining `IState` methods (`startShooter` → `fire` → `retract` →
 `stopShooter`). This is the advanced "grow RobotBuilder" project in `Robot.java`.
 
@@ -61,7 +61,7 @@ Numbered steps, written down before any code changed.
    belongs to. `.doAndWait(action, millis)` adds a step to a list, and `build()` chains
    the steps from last to first with the machine's existing `doAndWait`, returning the
    first `IState`: `AutonStrategies/SequenceBuilder.java`
-2. Rewrite `BillyRapidFire` to use it. `reset(n)` builds spin up → n × (push, retract) →
+2. Rewrite `RapidFire` to use it. `reset(n)` builds spin up → n × (push, retract) →
    stop, with a `for` loop, and each step reports its status when it starts:
    `AutonStrategies/BillyRapidFire.java`
 3. Test on Billy, answer the "In my own words" questions, then open a pull request (after
@@ -131,7 +131,7 @@ My answers:
   `doc/FlintLessons/Advanced/state-machines.md` (mentor-owned lessons) and Field Guide
   chapters 4 and 12. They were left alone. `doc/TelemetryContract.md` still matches,
   because the status names didn't change.
-- Two quirks in today's `BillyRapidFire` that the rewrite should fix (check them on Billy):
+- Two quirks in today's `RapidFire` that the rewrite should fix (check them on Billy):
   - `reset(0)` still shoots one ball, because `fire()` runs before `--ballCount > 0` is
     checked.
   - The whole chain of states is built at once inside `reset()`, so every

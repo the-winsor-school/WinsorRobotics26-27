@@ -11,9 +11,9 @@ This is lesson 5 of 10, following lesson 4 (Modeling a MechAssembly).  Component
 
 A component strategy answers "how does this one motor respond to this one button?" But some real behaviors span multiple mechanisms acting together on a timed sequence -- for example, firing a sequence of balls requires the flywheel to spin up, *then* the pusher to fire, *then* the pusher to retract, repeated several times.  No single component can own that sequence, because it isn't about one mechanism -- it's about *choreography* between several.
 
-### The real example:  `BillyRapidFire`
+### The real example:  `RapidFire`
 
-`BillyRapidFire` is a `StateMachine` (you'll study `StateMachine` itself in lesson 9) that owns exactly this choreography.  It holds a reference to `BillyMA.AutonomousBillyMA` -- the very aggregate object from lesson 4 -- and drives it through states:
+`RapidFire` is a `StateMachine` (you'll study `StateMachine` itself in lesson 9) that owns exactly this choreography.  It holds a reference to `BillyMA.AutonomousBillyMA` -- the very aggregate object from lesson 4 -- and drives it through states:
 
 ```java
 public IState startShooter() {
@@ -28,7 +28,7 @@ public IState retract() {
 }
 ```
 
-Notice:  `BillyRapidFire` doesn't touch hardware directly.  It only calls the same autonomous verbs from lesson 2 (`setPower`, `pushBalls`, `retractPusher`) -- it's built entirely on the upward-flowing capability API, not raw motors.
+Notice:  `RapidFire` doesn't touch hardware directly.  It only calls the same autonomous verbs from lesson 2 (`setPower`, `pushBalls`, `retractPusher`) -- it's built entirely on the upward-flowing capability API, not raw motors.
 
 ### How it used to be wired in -- and the bug that taught the team something
 
@@ -66,7 +66,7 @@ Ask the student:  "In this version, who 'owns' the turret at any given moment?" 
 
 The team's design document, `ControlStrategyExpansionPlan.md`, named this gap, and the team built the fix in stages.  The key idea is that **a strategy declares which parts it needs**, instead of other code guessing.
 
-`BillyRapidFire` now implements `MechAssembly.IMacroAssemblyStrategy<BillyMA.Part>`, which gives every macro the same shape -- including a `claims()` method:
+`RapidFire` now implements `MechAssembly.IMacroAssemblyStrategy<BillyMA.Part>`, which gives every macro the same shape -- including a `claims()` method:
 
 ```java
 @Override
@@ -113,7 +113,7 @@ The ownership rule is now *written down* in one place (`claims()`) instead of be
 
 - **Default strategy** -- the normal, always-available manual behavior.  `BillyMA`'s strategy lambda above.
 - **Assist strategy** -- cooperative; modifies control without fully replacing it.  `LimelightAutoTarget` (lesson 7) is this.
-- **Macro strategy** -- a multi-step sequence run on demand, exclusive over the resources it claims.  `BillyRapidFire` is this.
+- **Macro strategy** -- a multi-step sequence run on demand, exclusive over the resources it claims.  `RapidFire` is this.
 - **Mode strategy** -- changes the whole control scheme until explicitly changed.  Not built yet;  a future "endgame mode" would be one.
 
 ## Guided practice
@@ -126,4 +126,4 @@ Finally:  "Suppose rapid fire also claimed `INTAKE`.  What would the driver lose
 
 ## Wrap-up check
 
-Have the student state, in their own words, what makes something an *assembly-level* strategy rather than a *component-level* one (hint:  it needs to coordinate more than one component's resources).  Then have them name which of the four strategy types (default, assist, macro, mode) `BillyRapidFire` is, and justify it using the code -- including what its `claims()` method returns and why.
+Have the student state, in their own words, what makes something an *assembly-level* strategy rather than a *component-level* one (hint:  it needs to coordinate more than one component's resources).  Then have them name which of the four strategy types (default, assist, macro, mode) `RapidFire` is, and justify it using the code -- including what its `claims()` method returns and why.

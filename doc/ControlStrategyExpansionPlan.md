@@ -17,7 +17,7 @@ Instead, it defines the reasoning, desired architecture, and migration plan for 
 | Phase | Status | What was built | Commits |
 |---|---|---|---|
 | 1. Vocabulary | Done | default / assist / macro / mode, used across the docs and Flint lessons | -- |
-| 2. Assembly strategy | Done | `MechAssembly.IMacroAssemblyStrategy` (`claims`, `start`, `update`, `isComplete`, `cancel`, `name`) and `MacroManager`;  `BillyRapidFire` became a macro claiming the pusher and flywheel | Oct 2, e.g. `560fdda` |
+| 2. Assembly strategy | Done | `MechAssembly.IMacroAssemblyStrategy` (`claims`, `start`, `update`, `isComplete`, `cancel`, `name`) and `MacroManager`;  `RapidFire` became a macro claiming the pusher and flywheel | Oct 2, e.g. `560fdda` |
 | 3. Robot strategy | Done | `Robot.IAssistRobotStrategy` (`claims`, `start`, `update`, `stop`, `name`);  `LimelightAutoTarget` became an assist claiming the turret;  `BillyRobot` passes assist claims down to `BillyMA` | `54433ed` to `30acb74` |
 | 4. Selection and arbitration | Done | overlapping claims cancel the older strategy ("newest request wins");  `stopAll()` on gamepad1 `b` | `c34c7c8`, `ef6697b` |
 | 5. Telemetry | Done | driver station shows the running macro and assist, what each claims, and why the last one ended | `962e265` |
@@ -65,7 +65,7 @@ However, the same idea is not yet formalized at the higher layers:
 - robot-level orchestration exists, but only as special-case logic
 - runtime selection of competing strategies is manual and scattered
 
-`BillyRapidFire` is the best current example of an assembly-level orchestrated strategy.
+`RapidFire` is the best current example of an assembly-level orchestrated strategy.
 `LimelightAutoTarget` is the best current example of a robot-level orchestrated strategy.
 
 Both prove that the need is real.
@@ -101,7 +101,7 @@ The current design has the right instincts, but the orchestration model is incom
 
 ### Current symptoms in the Billy implementation
 
-`BillyMA` currently coordinates `BillyRapidFire` by:
+`BillyMA` currently coordinates `RapidFire` by:
 
 - storing a specific state machine instance
 - checking `BRF.isComplete()` inside multiple component lambdas
@@ -127,7 +127,7 @@ The goal is a layered strategy architecture that mirrors the layered robot objec
 | Layer | Purpose | Existing example | Proposed role |
 |---|---|---|---|
 | Component strategy | translate local operator intent into one mechanism's behavior | intake, pusher, turret lambdas | keep as-is conceptually |
-| Assembly strategy | coordinate multiple related components within one subsystem | `BillyRapidFire` | formalize |
+| Assembly strategy | coordinate multiple related components within one subsystem | `RapidFire` | formalize |
 | Robot strategy | coordinate drive train, assemblies, and robot-wide sensors/helpers | `LimelightAutoTarget` | formalize |
 
 ### Key principle
@@ -177,7 +177,7 @@ The architecture should not require every strategy to be a state machine, but it
 
 ### 6.  Prefer resource ownership over scattered guard conditions
 
-Today, `BillyRapidFire` blocks manual behavior through repeated `if (!BRF.isComplete()) return;` checks.
+Today, `RapidFire` blocks manual behavior through repeated `if (!BRF.isComplete()) return;` checks.
 
 That is really an ownership rule:
 
@@ -209,7 +209,7 @@ Examples in Billy terms:
 
 - default manual strategy: normal intake, pusher, flywheel, and turret control
 - assist strategy: possible future "spin up shooter while still allowing turret aim"
-- exclusive sequence strategy:  `BillyRapidFire`
+- exclusive sequence strategy:  `RapidFire`
 
 ### What this would standardize
 
@@ -416,7 +416,7 @@ This is where existing state machines fit naturally.
 
 For example:
 
-- `BillyRapidFire` already has clear start, update, completion, and abort semantics
+- `RapidFire` already has clear start, update, completion, and abort semantics
 - `LimelightAutoTarget` already has clear active-update behavior and can conceptually be stopped
 
 The refactor should not erase those patterns.
@@ -460,7 +460,7 @@ This would turn today's Billy behavior into a standard pattern instead of a spec
 
 Today:
 
-- `gamepad.a` starts `BillyRapidFire`
+- `gamepad.a` starts `RapidFire`
 - component lambdas check `BRF.isComplete()` to know whether to act
 
 Under the proposed model:
@@ -537,7 +537,7 @@ Goal:
 
 Primary migration candidate:
 
-- `BillyRapidFire`
+- `RapidFire`
 
 ### Phase 3:  Formalize robot-level strategy as a concept
 
@@ -687,7 +687,7 @@ The refactor should be considered successful if it produces these outcomes:
 
 - assembly-level orchestration has a first-class architectural home
 - robot-level orchestration has a first-class architectural home
-- `BillyRapidFire` no longer needs to be coordinated through scattered manual guards
+- `RapidFire` no longer needs to be coordinated through scattered manual guards
 - robot-wide assist logic no longer feels like a one-off exception
 - runtime control-mode selection becomes a standard pattern
 - students can explain who owns each resource at any moment
@@ -709,7 +709,7 @@ The right architectural interpretation is:
 - resource ownership determines who is allowed to command what
 - state machines remain a powerful implementation tool inside strategies
 
-`BillyRapidFire` should be treated as the prototype for assembly-level orchestrated control.
+`RapidFire` should be treated as the prototype for assembly-level orchestrated control.
 `LimelightAutoTarget` should be treated as the prototype for robot-level assist control.
 
 If this refactor is done carefully, it will make future control modes easier to add, easier to reason about, and easier to teach without abandoning the layered object model already present in the codebase.

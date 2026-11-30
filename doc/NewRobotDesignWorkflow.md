@@ -31,7 +31,7 @@ In this project, a complete robot is built in layers:
 | `DriveTrain` | Chassis movement and drive-specific autonomous functions | `MecanumDrive` |
 | `MechAssembly` | Groups related mechanisms and resolves conflicts between them | `BillyMA` |
 | `MechComponent` | Owns one mechanism and its hardware abstraction | `SpinnyIntake`, `PusherServo`, `Turret` |
-| `Control Strategy` | Translates input or state into commands | component lambdas, `BillyRapidFire`, `LimelightAutoTarget` |
+| `Control Strategy` | Translates input or state into commands | component lambdas, `RapidFire`, `LimelightAutoTarget` |
 | `Autonomous Strategy` | Chooses the sequence of high-level robot actions | `ExampleStateMachineAuton`, `ExampleAutonomousStrategies` |
 
 That creates a useful rule:
@@ -165,7 +165,7 @@ This is where students should handle interactions between mechanisms.
 
 Billy shows an important assembly-level behavior:
 
-- `BillyRapidFire` is not a single component behavior.
+- `RapidFire` is not a single component behavior.
 - It coordinates flywheel and pusher actions together.
 - It is a **macro**:  it implements `MechAssembly.IMacroAssemblyStrategy` and declares the parts it needs with `claims()` (the pusher and flywheel).
 - `BillyMA` runs it through a `MacroManager`, and its manual strategy skips any claimed part -- so while rapid fire runs, the driver keeps the intake and turret.
@@ -284,7 +284,7 @@ The repo currently shows two autonomous styles:
 | Style | Examples | Notes |
 |---|---|---|
 | One-shot strategy implementing `IAutonStrategy` | `ExampleStateMachineAuton`, `ExampleAutonomousStrategies` | good for full autonomous routines |
-| Reusable state machine using `StateMachine` + `IState` | `BillyRapidFire`, `LimelightAutoTarget` | better for non-blocking or concurrent behaviors |
+| Reusable state machine using `StateMachine` + `IState` | `RapidFire`, `LimelightAutoTarget` | better for non-blocking or concurrent behaviors |
 
 Recommended guidance for students:
 
@@ -294,7 +294,7 @@ Recommended guidance for students:
 
 This distinction matters because Billy uses state machines in two different places:
 
-- `BillyRapidFire` runs inside TeleOp as an assembly-level sequence.
+- `RapidFire` runs inside TeleOp as an assembly-level sequence.
 - `LimelightAutoTarget` runs as a robot-level background targeting behavior.
 
 That shows that "control strategy" exists at multiple layers, not just at the gamepad-to-motor layer.
@@ -325,7 +325,7 @@ The phrase "control strategy" means different things at different layers.  Stude
 |---|---|---|---|
 | Component strategy | `Gamepad` buttons/sticks | actuator power or position | intake, pusher, turret lambdas in `BillyMA` |
 | Component safety logic | sensor state | filtered actuator command | `DoublyLimitedMotor.setPower()` |
-| Assembly strategy (macro) | multiple components + operator state | coordinated subsystem behavior, claiming the parts it uses | `BillyRapidFire` via `MacroManager` |
+| Assembly strategy (macro) | multiple components + operator state | coordinated subsystem behavior, claiming the parts it uses | `RapidFire` via `MacroManager` |
 | Robot strategy (assist) | multiple subsystems + robot sensors | whole-robot assistance behavior, claiming the parts it uses | `LimelightAutoTarget` via `AssistManager` |
 | Autonomous strategy | field objectives + time + sensors | complete routine sequencing | `ExampleStateMachineAuton` |
 
@@ -629,7 +629,7 @@ Used when a behavior must advance over time without losing structure.
 
 Examples:
 
-- `BillyRapidFire`
+- `RapidFire`
 - `LimelightAutoTarget`
 - `StateMachine` + `IState`
 
@@ -647,7 +647,7 @@ Used when more than one strategy could command the same part.  Each macro or ass
 
 Examples:
 
-- `BillyRapidFire` claims the pusher and flywheel, through `MacroManager`
+- `RapidFire` claims the pusher and flywheel, through `MacroManager`
 - `LimelightAutoTarget` claims the turret, through `AssistManager`
 - `CascadeStow` claims the cascade and drawbridge
 

@@ -376,7 +376,7 @@ That is why the autonomous wrappers matter so much.  They gather low-level capab
 
 Section 3's strategies control one component each.  Two kinds of strategy sit above them and can take over several parts at once:
 
-- a **macro** belongs to an assembly and runs a multi-step sequence on demand, then finishes on its own -- `BillyRapidFire`, `CascadeStow`
+- a **macro** belongs to an assembly and runs a multi-step sequence on demand, then finishes on its own -- `RapidFire`, `CascadeStow`
 - an **assist** belongs to a robot and runs alongside the driver until turned off -- `LimelightAutoTarget`
 
 Both declare their resources up front:
@@ -386,7 +386,7 @@ Both declare their resources up front:
 Set<R> claims();
 ```
 
-`BillyRapidFire` claims the pusher and flywheel;  `LimelightAutoTarget` claims the turret.  Each assembly describes its parts with an enum (`BillyMA.Part`, `CascadeArm.Part`), and its manual strategy skips any part that is currently claimed -- by its own macro, or by an assist passed down from the robot.
+`RapidFire` claims the pusher and flywheel;  `LimelightAutoTarget` claims the turret.  Each assembly describes its parts with an enum (`BillyMA.Part`, `CascadeArm.Part`), and its manual strategy skips any part that is currently claimed -- by its own macro, or by an assist passed down from the robot.
 
 Two small manager classes do the bookkeeping, so strategies never coordinate with each other directly:
 
@@ -472,7 +472,7 @@ Shared obligations:
 
 Different choices:
 
-- Billy coordinates shooter-related mechanisms and runs the `BillyRapidFire` macro
+- Billy coordinates shooter-related mechanisms and runs the `RapidFire` macro
 - CascadeArm coordinates arm motion, drawbridge motion, and claw control, and runs the `CascadeStow` macro
 
 Again, the assembly contract stays constant while subsystem content changes.

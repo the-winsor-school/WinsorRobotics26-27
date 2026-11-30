@@ -238,7 +238,7 @@ Then give them this design question, tying back to **Advanced/Control Ownership 
 Resource Locking**:  "Suppose you wanted to add a `getFieldPosition()` method somewhere on
 `BillyRobot`, backed by `robotPose` or `botpose`, without touching the drive train or the
 turret at all.  Using the ownership vocabulary from that lesson -- does this new capability
-need to *declare* ownership of anything the way `BillyRapidFire` or `LimelightAutoTarget`
+need to *declare* ownership of anything the way `RapidFire` or `LimelightAutoTarget`
 do?"  Guide them to the answer:  no -- it only *reads* a sensor, it never commands an
 actuator, so it sits entirely outside the ownership-and-arbitration problem that lesson
 covered.  Not every new capability is a control-ownership question;  recognizing a

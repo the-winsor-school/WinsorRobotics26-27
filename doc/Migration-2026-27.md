@@ -39,7 +39,7 @@ injected as a strategy lambda:
 simple robot like these from a drive train and an optional assembly.  The two tank robot
 classes were kept, but `ExampleTankTeleOp` now uses the builder.*
 
-**Autonomous** -- `StateMachine` and its `doAndWait` helper, `BillyRapidFire` and
+**Autonomous** -- `StateMachine` and its `doAndWait` helper, `RapidFire` and
 `LimelightAutoTarget` as the two worked state machines, `ExampleAutonomousStrategies`
 as the simplest possible `IAutonStrategy` lambda.
 

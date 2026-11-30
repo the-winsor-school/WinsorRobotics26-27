@@ -21,7 +21,7 @@ student can find each bug, propose a fix, then compare it with the real commit.
 
 Put both of these in front of the student side by side.
 
-`BillyMA` runs `BillyRapidFire` through a `MacroManager`:
+`BillyMA` runs `RapidFire` through a `MacroManager`:
 
 ```java
 public void requestRapidFire() {
@@ -79,7 +79,7 @@ protected IState doAndWait(Runnable action, int millis, IState nextState) {
 }
 ```
 
-`elapsedTime` is **one field on `StateMachine`**, not one field per state.  `BillyRapidFire`
+`elapsedTime` is **one field on `StateMachine`**, not one field per state.  `RapidFire`
 gets away with this because its chain -- `startShooter` -> `fire` -> `retract` -> `fire` or
 `stopShooter` -- only ever has one `doAndWait` in flight at a time;  each call clears
 `elapsedTime` back to `null` before handing off to the next state.
@@ -101,7 +101,7 @@ BRF = new BillyRapidFire(auton, 3);
 ```
 
 Ask why this object can safely exist long before anyone fires.  Walk them to the answer:
-`BillyRapidFire`'s constructor only stores its fields -- it never sets `currentState` -- so
+`RapidFire`'s constructor only stores its fields -- it never sets `currentState` -- so
 a freshly-built machine is **idle** (`isComplete() == true`) until something deliberately
 starts it.  Starting is a separate step, `start()`, which calls `reset(shotsPerRun)`.  This
 is the same two-phase idea from Lesson 6 (build now, activate later), applied to a state
@@ -218,7 +218,7 @@ behind the same kind of stale timer for whichever state ran first after `reset()
 
 ## Wrap-up check
 
-Have the student explain, without notes, why `BillyMA` can build `BillyRapidFire` long
+Have the student explain, without notes, why `BillyMA` can build `RapidFire` long
 before anyone fires, and what makes it sit idle until then.
 
 Then have them narrate the exact sequence of method calls that used to turn a mid-sequence
