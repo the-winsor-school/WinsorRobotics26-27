@@ -106,7 +106,7 @@ One line per change: file, what changed, why.
 For each change: run on hardware / compiled only / not tested, and what I saw.
 
 - Step 1: compiled only (passed 2026-11-30). Nothing uses the builder until step 2.
-- Step 2: compiled only (passed 2026-11-30). Not yet run on Billy. To test: gamepad2 a shoots
+- Step 2 (commit 5d293e7): compiled only (passed 2026-11-30). Not yet run on Billy. To test: gamepad2 a shoots
   3 balls with the same timing as before, and the Driver Station shows each status as its
   step starts. b still cancels mid-sequence (flywheel stops, pusher retracts). With
   `.rapidFireShots(1)`, it shoots one.
@@ -114,7 +114,23 @@ For each change: run on hardware / compiled only / not tested, and what I saw.
 ## In my own words
 Written by me, not by Claude.
 
+Claude's questions (2026-11-30):
+1. `SequenceBuilder.build()` walks the steps from last to first. Why can't it go first to
+   last?
+2. Why does the stop step in `BillyRapidFire.reset()` wait 0 ms?
+3. With `ballCount = 0`, how many balls does rapid fire shoot now, and how many did the old
+   code shoot? Why are they different?
+
+My answers:
+
 ## Still unknown
+- For a mentor: these docs still quote BillyRapidFire's old `startShooter()`/`fire()`/
+  `retract()`/`stopShooter()` chain, which is now built with SequenceBuilder in `reset()`:
+  `doc/FlintLessons/05-assembly-control-strategies.md`,
+  `doc/FlintLessons/09-autonomous-strategies-state-machines.md`,
+  `doc/FlintLessons/Advanced/state-machines.md` (mentor-owned lessons) and Field Guide
+  chapters 4 and 12. They were left alone. `doc/TelemetryContract.md` still matches,
+  because the status names didn't change.
 - Two quirks in today's `BillyRapidFire` that the rewrite should fix (check them on Billy):
   - `reset(0)` still shoots one ball, because `fire()` runs before `--ballCount > 0` is
     checked.
@@ -126,3 +142,7 @@ Written by me, not by Claude.
 
 ## Commits
 A commit can't contain its own hash, so add each hash the next time you update this log.
+
+- 9f3b1cc: started sequencebuilder (skeleton; first committed on the wrong branch)
+- bc403c3: SequenceBuilder: doAndWait steps and build() (step 1)
+- 5d293e7: BillyRapidFire uses SequenceBuilder (step 2)
