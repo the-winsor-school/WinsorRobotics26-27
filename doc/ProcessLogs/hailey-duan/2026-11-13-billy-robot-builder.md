@@ -118,3 +118,10 @@ Written by me, not by Claude.
 
 ## Commits
 A commit can't contain its own hash, so add each hash the next time you update this log.
+
+- 2bcff22: Add BillyRobotBuilder with tagID; Billy OpModes use it (step 1)
+- 6157b97: BillyRobotBuilder: add autoAimOnStart (default on) (step 2)
+- d1f5082: BillyRobotBuilder: add rapidFireShots (default 3) (step 3)
+- 9f3b1cc: "started sequencebuilder" went onto this branch by mistake. Its skeleton
+  didn't compile. The next commit (2026-11-30, made by Claude at Hailey's request: "can you
+  lease do both") reverts it here; the work continues on hailey/sequence-builder.
