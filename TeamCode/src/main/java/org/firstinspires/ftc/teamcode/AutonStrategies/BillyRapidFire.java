@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.AutonStrategies;
 
 
-import org.firstinspires.ftc.teamcode.Extensions.IState;
 import org.firstinspires.ftc.teamcode.RobotModel.Mechs.Assemblies.BillyMA;
 import org.firstinspires.ftc.teamcode.RobotModel.Mechs.Assemblies.MechAssembly;
 
@@ -19,13 +18,13 @@ import java.util.Set;
  * Bug #2: "mid-cycle {@code telemetry.update()} in state machines"). All
  * reporting now goes through {@code mechAssembly.reportStatus/reportData} so the
  * single-flush rule in {@code Robot.updateTelemetry()} is respected.
+ * The steps are built with SequenceBuilder in reset().
  */
 public class BillyRapidFire extends StateMachine
         implements MechAssembly.IMacroAssemblyStrategy<BillyMA.Part>
 {
     private final BillyMA.AutonomousBillyMA mechAssembly;
     private final int shotsPerRun;
-    private int ballCount;
 
     /**
      * @param ma         the live autonomous behavior object — not constructed here,
@@ -68,8 +67,30 @@ public class BillyRapidFire extends StateMachine
 
     public void reset(int ballCount)
     {
-        this.ballCount = ballCount;
-        currentState = startShooter();
+        SequenceBuilder seq = new SequenceBuilder(this)
+                .doAndWait(() -> {
+                    mechAssembly.reportStatus("startShooter");
+                    mechAssembly.autonFlywheel.setPower(0.6);
+                }, 2200);
+
+        for (int i = 0; i < ballCount; i++)
+        {
+            seq.doAndWait(() -> {
+                mechAssembly.reportStatus("fire");
+                mechAssembly.autonBallPusher.pushBalls();
+            }, 1000)
+               .doAndWait(() -> {
+                mechAssembly.reportStatus("retract");
+                mechAssembly.autonBallPusher.retractPusher();
+            }, 1000);
+        }
+
+        seq.doAndWait(() -> {
+            mechAssembly.reportStatus("stopShooter");
+            mechAssembly.autonFlywheel.StopShoot();
+        }, 0);
+
+        currentState = seq.build();
     }
 
     @Override
@@ -77,60 +98,4 @@ public class BillyRapidFire extends StateMachine
     {
         return "BillyRapidFire";
     }
-
-
-
-    public IState startShooter() {
-        mechAssembly.reportStatus("startShooter");
-        return
-                doAndWait(
-                        () -> mechAssembly
-                                .autonFlywheel
-                                .setPower(0.6),
-                        2200,
-                        fire()
-                );
-
-
-    }
-    public IState fire()
-    {
-        mechAssembly.reportStatus("fire");
-        return
-                doAndWait(
-                        mechAssembly
-                                .autonBallPusher
-                                ::pushBalls,
-                        1000,
-                        retract()
-                );
-    }
-    public IState retract()
-    {
-        mechAssembly.reportStatus("retract");
-        return
-                doAndWait(
-                        mechAssembly
-                                .autonBallPusher
-                                ::retractPusher,
-                        1000,
-                        --ballCount > 0
-                                ? fire()
-                                : stopShooter()
-
-
-                );
-    }
-    public IState stopShooter()
-    {
-        mechAssembly.reportStatus("stopShooter");
-        return() ->
-        {
-            mechAssembly
-                    .autonFlywheel
-                    .StopShoot();
-            return null;
-        };
-    }
-
 }

@@ -42,6 +42,18 @@ My requests to Claude, copied word for word, in order. Include follow-ups and co
 
 > check and help again
 
+> can you fix them
+
+> next
+
+> how many steps are there
+
+> help and check
+
+> check and help
+
+> check and help
+
 ## Plan
 Numbered steps, written down before any code changed.
 
@@ -67,6 +79,15 @@ One line per change: file, what changed, why.
   state has to be given the state that comes after it. It returns the first step. Hailey
   wrote it in pieces with hints; at first she copied StateMachine's timer code into the
   builder's `doAndWait`, which was taken back out because the waiting is StateMachine's job.
+- 2026-11-30: Claude removed trailing spaces in `SequenceBuilder.java` and fixed a capital
+  B in its Javadoc, at Hailey's request ("can you fix them").
+- Step 2 (2026-11-30): `AutonStrategies/BillyRapidFire.java`. `reset(ballCount)` now builds
+  the whole macro with `SequenceBuilder`: spin up (0.6, 2200 ms), then a `for` loop of push
+  (1000 ms) and retract (1000 ms) once per ball, then stop (0 ms). Each step calls
+  `reportStatus(...)` when it starts, with the same status names as before. The old
+  `startShooter`/`fire`/`retract`/`stopShooter` methods are removed. Hailey filled in the
+  spin-up step; Claude gave her the finished `reset()` after the stop step ended up nested
+  inside the fire step, and she was asked to explain it back.
 
 ## Decisions
 - `SequenceBuilder` goes in `AutonStrategies/`, the same package as `StateMachine`.
@@ -85,6 +106,10 @@ One line per change: file, what changed, why.
 For each change: run on hardware / compiled only / not tested, and what I saw.
 
 - Step 1: compiled only (passed 2026-11-30). Nothing uses the builder until step 2.
+- Step 2: compiled only (passed 2026-11-30). Not yet run on Billy. To test: gamepad2 a shoots
+  3 balls with the same timing as before, and the Driver Station shows each status as its
+  step starts. b still cancels mid-sequence (flywheel stops, pusher retracts). With
+  `.rapidFireShots(1)`, it shoots one.
 
 ## In my own words
 Written by me, not by Claude.
