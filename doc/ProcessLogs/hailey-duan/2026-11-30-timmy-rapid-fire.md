@@ -57,6 +57,14 @@ My requests to Claude, copied word for word, in order. Include follow-ups and co
 
 > you rebuilt it
 
+> check
+
+> check step 1
+
+> check, and please explain again about crash
+
+> eleanor didn't make a strategy yet, she said she will do it later
+
 ## Plan
 Numbered steps, written down before any code changed.
 
@@ -145,6 +153,14 @@ For each change: run on hardware / compiled only / not tested, and what I saw.
 Written by me, not by Claude.
 
 ## Still unknown
+- FOUND 2026-11-30 (on master, Eleanor's code): `TimmyMA.strategy` is declared but never
+  set, and `TimmyMA.giveInstructions` calls `strategy.execute(...)`. `Robot.update` calls
+  `giveInstructions(gamepad2)` every loop, so a Timmy TeleOp should crash with a
+  NullPointerException as soon as START is pressed, unless Eleanor has an unpushed fix. Told
+  Hailey to tell Eleanor before the Bots n Tea Party. Step 2 here will set a strategy like
+  BillyMA's, but the fix for master should come from Eleanor.
+  Update: Eleanor confirmed she hasn't written TimmyMA's strategy yet and will do it later.
+  Step 2 waits for her strategy to be on master, so the two versions don't clash.
 - For a mentor: the Flint lessons still say `BillyRapidFire`. They were left as they were
   because lessons are mentor-owned.
 - Timmy's flywheel power for shooting (its TeleOp uses 0.45, adjustable by ±0.05) and the

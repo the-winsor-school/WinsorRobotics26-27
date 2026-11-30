@@ -173,7 +173,8 @@ public class BillyMA extends MechAssembly {
                 turret.getAutonomousBehaviors(),
                 telemetry);
         BRF = new RapidFire<>(auton, auton.autonFlywheel, auton.autonBallPusher,
-            EnumSet.of(Part.PUSHER, Part.FLYWHEEL), 0.6, rapidFireShots);
+                EnumSet.of(Part.PUSHER, Part.FLYWHEEL), 0.6, rapidFireShots);
+    }
 
     @Override
     public AutonomousBillyMA getAutonomousBehaviors() {
