@@ -45,6 +45,10 @@ My requests to Claude, copied word for word, in order. Include follow-ups and co
 
 > check
 
+> ok
+
+> i'll test later when i have time
+
 ## Plan
 Numbered steps, written down before any code changed.
 
