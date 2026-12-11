@@ -60,6 +60,8 @@ My requests to Claude, copied word for word, in order. Include follow-ups and co
 
 > 4 is bigger than 1, so gives 4; k
 
+> it picks 1
+
 ## Plan
 Numbered steps, written down before any code changed.
 
@@ -128,6 +130,10 @@ happens when it's 5° away.)
 My answers:
 
 the math.min?; b/c still need some work?
+
+4 is bigger than 1, so gives 4; k
+
+it picks 1
 
 ## Still unknown
 - Nothing calls `turnToAngle` yet, so it can't be checked on the robot until there is an auton or
