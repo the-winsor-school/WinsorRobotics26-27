@@ -21,28 +21,26 @@ public class MecanumDrive extends DriveTrain
         public AutonomousMecanumDrive(Telemetry telemetry) {
             super(telemetry);
         }
+        // Minimum power to apply during a turn to prevent stalling
+        private static final double MIN_TURN_POWER = 0.2;
 
-        // TODO: two problems here, one structural and one physical.
-        //  (1) This blocks. It sits in a while loop calling TrySleep(100) until it's
+        // TODO: one problem left - this method blocks.
+        // It sits in a while loop calling TrySleep(100) until it's
         //  done, so nothing else on the robot updates - no telemetry, no other
         //  subsystem - for the entire turn. Compare doAndWait() in StateMachine, which
         //  exists specifically so timed actions DON'T do this (see Flint Lesson 9).
-        //  (2) spin() commands full power (+/-1) no matter how far off we are, but the
-        //  loop exits only inside a 1-degree window. A full-power turn moves much more
-        //  than 1 degree in the 100ms between checks, so it overshoots, turns back,
-        //  overshoots again, and never settles. Scale the power down as |smol| shrinks
-        //  (the way LimelightAutoTarget scales by -tx/10) and widen the deadband.
         public void turnToAngle(double degrees) {
             degrees = AngleExtensions.mapToIMURange(degrees);
             double yaw = imu.getRobotYawPitchRollAngles().getYaw();
             double smol = AngleExtensions.getSmol(degrees, yaw);
-            while(Math.abs(smol) > 1 ) {  //can change dead-zone here
+            while(Math.abs(smol) > 2 ) {  
+                double power = Math.max(Math.min(  Math.abs(smol) / 10 , 1.0), MIN_TURN_POWER);
                 if (smol > 0) {
-                    spin(TurnDirection.LEFT);
+                    spin(TurnDirection.LEFT, power);
                     reportStatus("Turning LEFT");
                 }
                 else {
-                    spin(TurnDirection.RIGHT);
+                    spin(TurnDirection.RIGHT, power);
                     reportStatus("Turning RIGHT");
                 }
                 reportData("Yaw", yaw);
@@ -94,13 +92,13 @@ public class MecanumDrive extends DriveTrain
             LB.setPower(lb);
         }
 
-        public void spin(TurnDirection direction)
+        public void spin(TurnDirection direction, double power)
         {
             double dir = direction==TurnDirection.RIGHT? 1:-1;
-            LB.setPower(dir);
-            LF.setPower(dir);
-            RB.setPower(-dir);
-            RF.setPower(-dir);
+            LB.setPower(dir * power);
+            LF.setPower(dir * power);
+            RB.setPower(-dir * power);
+            RF.setPower(-dir * power);
         }
     }
 
