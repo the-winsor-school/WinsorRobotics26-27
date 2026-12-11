@@ -57,12 +57,7 @@ public class BillyMA extends MechAssembly {
         ballPusher = new PusherServo(hardwareMap,
                 "ballPusherServo",
                 (servoR, gamepad) -> {
-                    servoR.setDirection(Servo.Direction.REVERSE);
-                    if (gamepad.x) {
-                        servoR.setPosition(0.8);
-                    } else {
-                        servoR.setPosition(0.0);
-                    }
+                    servoR.setPosition(0);
                 },
                 (servo, telemetry) -> {
                     telemetry.addData("pusher position", servo.getPosition());
@@ -70,13 +65,7 @@ public class BillyMA extends MechAssembly {
 
         flywheel = new DoubleShooter(hardwareMap, "flywheelMotorF", "flywheelMotorB",
                 (motorF, motorB,gamepad) -> {
-                    double power = 0.45;
-                    if (gamepad.dpad_up) {
-                        power += 0.05;
-                    }
-                    if (gamepad.dpad_down) {
-                        power -= 0.05;
-                    }
+                    double power = 0.7;
 
                     if (gamepad.y) {
                         motorF.setPower(power);
@@ -91,17 +80,7 @@ public class BillyMA extends MechAssembly {
 
         turret = new Turret(hardwareMap, "turretServo",
                 (servo, gamepad) -> {
-                    if (gamepad.right_bumper)
-                    {
-                        servo.setPower(-1);
-                    }
-                    else if (gamepad.left_bumper)
-                    {
-                        servo.setPower(1);
-                    }
-                    else {
-                        servo.setPower(0);
-                    }
+                    servo.setPower(0);
                 },
                 (servo, telemetry) -> {
                     telemetry.addData("turret position", servo.getPower());

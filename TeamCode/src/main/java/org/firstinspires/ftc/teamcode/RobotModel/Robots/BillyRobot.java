@@ -84,7 +84,7 @@ public class BillyRobot extends Robot {
                 DcMotorSimple.Direction.FORWARD,
                 DcMotorSimple.Direction.FORWARD,
                 DcMotorSimple.Direction.REVERSE,
-                DcMotorSimple.Direction.FORWARD)
+                DcMotorSimple.Direction.REVERSE)
         );
 
         mechAssembly = new BillyMA(hardwareMap, telemetry);
