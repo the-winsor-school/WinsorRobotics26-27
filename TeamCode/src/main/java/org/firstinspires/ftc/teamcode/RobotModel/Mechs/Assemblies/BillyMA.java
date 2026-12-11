@@ -22,7 +22,6 @@ public class BillyMA extends MechAssembly {
     private final PusherServo ballPusher;
     private final DoubleShooter flywheel;
     private final Turret turret;
-    private BillyRapidFire BRF = null;
 
     // TODO: this field shadows the inherited `protected Telemetry telemetry` on
     //  MechAssembly. Two fields with the same name now exist on every BillyMA: this one
@@ -124,21 +123,8 @@ public class BillyMA extends MechAssembly {
                 turret.getAutonomousBehaviors(),
                 telemetry
         );
-        BRF = new BillyRapidFire(auton, 3);
-        BRF.abort();
+
         strategy = (mechAssembly, gamepad) -> {
-            
-            if(gamepad.a && BRF.isComplete())
-            {
-                BRF.reset(3);
-                telemetry.addLine("Start Rapid Fire");
-                telemetry.update();
-            }
-            if(!BRF.isComplete())
-            {
-                BRF.updateState();
-                return;
-            }
 
             intake.move(gamepad);
             ballPusher.move(gamepad);
@@ -199,8 +185,6 @@ public class BillyMA extends MechAssembly {
                 flywheel.getAutonomousBehaviors(),
                 turret.getAutonomousBehaviors(),
                 telemetry);
-        BRF = new BillyRapidFire(auton, 3);
-        BRF.abort();
     }
 
     @Override

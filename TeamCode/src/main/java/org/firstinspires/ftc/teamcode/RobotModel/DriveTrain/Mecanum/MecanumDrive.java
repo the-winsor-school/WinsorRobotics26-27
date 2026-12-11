@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.IMU;
+//import com.qualcomm.robotcore.hardware.IMU;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Extensions.AngleExtensions;
@@ -32,27 +32,6 @@ public class MecanumDrive extends DriveTrain
         //  than 1 degree in the 100ms between checks, so it overshoots, turns back,
         //  overshoots again, and never settles. Scale the power down as |smol| shrinks
         //  (the way LimelightAutoTarget scales by -tx/10) and widen the deadband.
-        public void turnToAngle(double degrees) {
-            degrees = AngleExtensions.mapToIMURange(degrees);
-            double yaw = imu.getRobotYawPitchRollAngles().getYaw();
-            double smol = AngleExtensions.getSmol(degrees, yaw);
-            while(Math.abs(smol) > 1 ) {  //can change dead-zone here
-                if (smol > 0) {
-                    spin(TurnDirection.LEFT);
-                    reportStatus("Turning LEFT");
-                }
-                else {
-                    spin(TurnDirection.RIGHT);
-                    reportStatus("Turning RIGHT");
-                }
-                reportData("Yaw", yaw);
-                reportData("Target", degrees);
-                ThreadExtensions.TrySleep(100);
-                yaw = imu.getRobotYawPitchRollAngles().getYaw();
-                smol = AngleExtensions.getSmol(degrees, yaw);
-            }
-            reportStatus("Turn complete");
-        }
 
         public void drive(double x, double y, double t)
         {
@@ -111,7 +90,7 @@ public class MecanumDrive extends DriveTrain
     private final DcMotor LF;
     private final DcMotor RB;
     private final DcMotor RF;
-    private final IMU imu;
+//    private final IMU imu;
 
     public static class OrientationConfiguration{
         DcMotorSimple.Direction lb, lf, rb, rf;
@@ -165,7 +144,7 @@ public class MecanumDrive extends DriveTrain
         //  it's the only thing that steers by heading?) and have that one place
         //  initialize it - probably by passing the hub orientation in the same way
         //  OrientationConfiguration passes motor directions.
-        imu = hardwareMap.get(IMU.class, "imu");
+//        imu = hardwareMap.get(IMU.class, "imu");
     }
 
     // Lazily initialized — created in initializeTelemetry once telemetry is
@@ -244,8 +223,8 @@ public class MecanumDrive extends DriveTrain
     @Override
     public void updateTelemetry()
     {
-        double yaw = imu.getRobotYawPitchRollAngles().getYaw();
-        telemetry.addData("yaw:", yaw);
+//        double yaw = imu.getRobotYawPitchRollAngles().getYaw();
+//        telemetry.addData("yaw:", yaw);
         telemetry.addData("LF power:", LF.getPower());
         telemetry.addData("LB power:", LB.getPower());
         telemetry.addData("RF power:", RF.getPower());

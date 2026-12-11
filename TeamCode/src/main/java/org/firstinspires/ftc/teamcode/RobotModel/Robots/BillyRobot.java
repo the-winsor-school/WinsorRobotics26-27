@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.AutonStrategies.LimelightAutoTarget;
+//import org.firstinspires.ftc.teamcode.AutonStrategies.LimelightAutoTarget;
 import org.firstinspires.ftc.teamcode.RobotModel.DriveTrain.Mecanum.MecanumDrive;
 import org.firstinspires.ftc.teamcode.RobotModel.Mechs.Assemblies.BillyMA;
 
@@ -13,7 +13,7 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 
-import com.qualcomm.robotcore.hardware.IMU;
+//import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
@@ -35,10 +35,6 @@ public class BillyRobot extends Robot {
         }
 
 
-        public double getHeading() {
-            YawPitchRollAngles orientation = imu.getRobotYawPitchRollAngles();
-            return orientation.getYaw(AngleUnit.DEGREES);
-        }
         public double angleWrap(double angle)
         {
             while (angle > 180) angle -= 360;
@@ -55,9 +51,9 @@ public class BillyRobot extends Robot {
     private final AprilTagProcessor aprilTag;
     private final AutonomousMecanumRobot auton;
     public final Limelight3A limelight;
-    public final IMU imu;
+//    public final IMU imu;
 
-    public final LimelightAutoTarget targeter;
+//    public final LimelightAutoTarget targeter;
 
     protected BillyRobotStrategy strategy;
 
@@ -98,17 +94,17 @@ public class BillyRobot extends Robot {
         limelight.start();
         limelight.pipelineSwitch(0);
 
-        imu = hardwareMap.get(IMU.class, "imu");
-
-        IMU.Parameters parameters = new IMU.Parameters(
-                new RevHubOrientationOnRobot(
-                        RevHubOrientationOnRobot.LogoFacingDirection.RIGHT,
-                        RevHubOrientationOnRobot.UsbFacingDirection.UP
-                )
-        );
-
-        imu.initialize(parameters);
-        imu.resetYaw();
+//        imu = hardwareMap.get(IMU.class, "imu");
+//
+//        IMU.Parameters parameters = new IMU.Parameters(
+//                new RevHubOrientationOnRobot(
+//                        RevHubOrientationOnRobot.LogoFacingDirection.RIGHT,
+//                        RevHubOrientationOnRobot.UsbFacingDirection.UP
+//                )
+//        );
+//
+//        imu.initialize(parameters);
+//        imu.resetYaw();
 
         // TODO: aprilTag is constructed here but never attached to a VisionPortal (the
         // inherited `visionPortal` field from Robot is never assigned anywhere) - it will
@@ -124,15 +120,15 @@ public class BillyRobot extends Robot {
                 mechAssembly.getAutonomousBehaviors(),
                 telemetry);
 
-        targeter = new LimelightAutoTarget(
-                limelight,
-                ((BillyMA)mechAssembly).getAutonomousBehaviors().autonTurret,
-                tagID);
+//        targeter = new LimelightAutoTarget(
+//                limelight,
+//                ((BillyMA)mechAssembly).getAutonomousBehaviors().autonTurret,
+//                tagID);
 
         strategy = (robot, gamepad1, gamepad2)  -> {
             super.update(gamepad1, gamepad2);
-            if(!targeter.isComplete())
-                targeter.updateState();
+//            if(!targeter.isComplete())
+//                targeter.updateState();
         };
     }
 
