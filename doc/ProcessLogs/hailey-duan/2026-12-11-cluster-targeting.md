@@ -69,6 +69,18 @@ My requests to Claude, copied word for word, in order. Include follow-ups and co
 
 > check
 
+> check
+
+> yes
+
+> check
+
+> check
+
+> im doing that later b/c it is not connecting
+
+> stop for tonight
+
 ## Plan
 Numbered steps, written down before any code changed. The task numbers match the cluster plan.
 
@@ -108,6 +120,8 @@ One line per change: file, what changed, why.
 - Step 2: Hailey added `indexOf(tagId)`, which returns the tag's spot 0–3 or -1, and `contains(tagId)`.
 - Step 2: Hailey added constants `RED_SCORING` (30), `RED_AUDIENCE` (34), `BLUE_AUDIENCE` (38) and `BLUE_SCORING` (42).
   A bug was caught first: she had written `30-33`, which Java treats as subtraction (= -3), not a range.
+- Step 3 (Task 3), `OpModes/LimelightClusterProbe.java` (new): a bench-test TeleOp. For each visible tag it prints
+  the ID, tx, camera-space x/y/z (meters) and yaw, or "no target" (null, invalid, or no tags).
 
 ## Decisions
 - Built on Eleanor's `new` branch, not master. Hailey: "yes we are using branch new, eleanor said".
@@ -128,6 +142,8 @@ One line per change: file, what changed, why.
 - Note: `new` doesn't have `AGENTS.md` or `doc/ProcessLogs/README.md`. Claude still follows master's AGENTS.md rules.
 
 ## Deviations and approvals
+- `LimelightClusterProbe` fetches the `limelight` itself and calls `telemetry.update()` directly, instead of going
+  through `Robot`. This is a test-only bench tool that Mr. Cox's plan asks for (Task 3), and it drives nothing.
 - Claude suggested a faster version that averages `tx` and skips the rotation math, so aiming could work by 8 pm.
   Hailey dropped it ("just do cox's plan"). We follow Mr. Cox's plan as written.
 
@@ -139,6 +155,7 @@ For each change: run on hardware / compiled only / not tested, and what I saw.
   a TeleOp started with the Limelight unplugged doesn't crash. That can be tested once Task 3's probe OpMode
   exists.
 - 2026-12-11, step 2: `TagCluster` compiles. **Compiled only.** Nothing uses it yet.
+- 2026-12-11, step 3: `LimelightClusterProbe` compiles. The bench measurements haven't been taken yet. The Limelight wasn't connecting on 2026-12-11, so they were put off.
 
 ## In my own words
 Written by me, not by Claude.
