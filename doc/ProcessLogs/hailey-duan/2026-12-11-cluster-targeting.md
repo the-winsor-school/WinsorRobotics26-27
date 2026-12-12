@@ -45,6 +45,30 @@ My requests to Claude, copied word for word, in order. Include follow-ups and co
 
 > because if the limelight sends a picture and it's a bad one it would not check that; it should stop actually idek;
 
+> done, how many tasks left and how long take total all tasks to be complete
+
+> ok but we only have 4 more days and we need to complete hopefully all of it by tonght by 8pm
+
+> let's start
+
+> just do cox's plan
+
+> which tasks are in cox's plan
+
+> check
+
+> check
+
+> check
+
+> checky check
+
+> (asked Claude to fix the line 18 syntax error in TagCluster.java)
+
+> check
+
+> check
+
 ## Plan
 Numbered steps, written down before any code changed. The task numbers match the cluster plan.
 
@@ -77,6 +101,13 @@ One line per change: file, what changed, why.
   the first frame or if the Limelight drops out.
 - Step 1, `LimelightExtensions.java` `tryFindOneOf`: the same fix.
 - Step 1: Hailey added the `LLResult` import and deleted the TODO, because the bug is fixed.
+- Step 2 (Task 2), `Extensions/TagCluster.java` (new): Hailey wrote the class. It has `name` and `tagIds`; the constructor
+  builds the 4 IDs from the first ID (first + 0..3).
+- Step 2: Hailey added `OFFSET_X/Y/Z`, each tag's offset from the cluster center in **meters**: inches from the plan's
+  table × `INCH = 0.0254`, in the order L1, L2, R1, R2. All four goals share the same layout, so the arrays are static.
+- Step 2: Hailey added `indexOf(tagId)`, which returns the tag's spot 0–3 or -1, and `contains(tagId)`.
+- Step 2: Hailey added constants `RED_SCORING` (30), `RED_AUDIENCE` (34), `BLUE_AUDIENCE` (38) and `BLUE_SCORING` (42).
+  A bug was caught first: she had written `30-33`, which Java treats as subtraction (= -3), not a range.
 
 ## Decisions
 - Built on Eleanor's `new` branch, not master. Hailey: "yes we are using branch new, eleanor said".
@@ -97,6 +128,8 @@ One line per change: file, what changed, why.
 - Note: `new` doesn't have `AGENTS.md` or `doc/ProcessLogs/README.md`. Claude still follows master's AGENTS.md rules.
 
 ## Deviations and approvals
+- Claude suggested a faster version that averages `tx` and skips the rotation math, so aiming could work by 8 pm.
+  Hailey dropped it ("just do cox's plan"). We follow Mr. Cox's plan as written.
 
 ## Testing
 For each change: run on hardware / compiled only / not tested, and what I saw.
@@ -105,6 +138,7 @@ For each change: run on hardware / compiled only / not tested, and what I saw.
   calls these methods yet, because `LimelightAutoTarget` is commented out. The plan's check for this step is that
   a TeleOp started with the Limelight unplugged doesn't crash. That can be tested once Task 3's probe OpMode
   exists.
+- 2026-12-11, step 2: `TagCluster` compiles. **Compiled only.** Nothing uses it yet.
 
 ## In my own words
 Written by me, not by Claude.
